@@ -4,7 +4,7 @@ test("coastal home preserves language, reply choices, project routes and archive
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator(".edition-editorial-cover")).toBeVisible();
-  await expect(page.locator("#home-title")).toContainText("WHISKEY");
+  await expect(page.locator("#home-title")).toContainText("SISYPHE");
   const live = page.getByRole("article", { name: "Lumi 交互样例" });
   await live.getByRole("button", { name: "稳重关心" }).click();
   await expect(live.locator(".home-reply-result")).toContainText("辛苦了，好好休息");

@@ -15,11 +15,11 @@ test("publishes crawl metadata and baseline security headers", async ({ page }) 
 
 test("visits home, a project, and a post", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#home-title")).toHaveText("WHISKEY");
+  await expect(page.locator("#home-title")).toHaveText("SISYPHE");
   await page.goto("/projects/whiskey-blog");
   await expect(page.getByRole("heading", { level: 1, name: "WhiskeyBlog", exact: true })).toBeVisible();
   await page.goto("/blog/building-this-site");
   await expect(page.getByRole("heading", { level: 1, name: "从零搭建 WhiskeyBlog", exact: true })).toBeVisible();
-  await expect(page).toHaveTitle("从零搭建 WhiskeyBlog | WhiskeyBlog");
+  await expect(page).toHaveTitle("从零搭建 WhiskeyBlog | Sisyphe");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/blog\/building-this-site$/);
 });

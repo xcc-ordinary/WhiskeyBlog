@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 
-import { ArchiveMosaic } from "@/components/exhibition/archive-mosaic";
-import { ExplorerHero } from "@/components/exhibition/explorer-hero";
+import { LifeArchive } from "@/components/exhibition/life-archive";
 import { getPublicArchivePhotographs } from "@/lib/public-photographs";
 import type { PublicArchiveSourcePhotograph } from "@/lib/public-photographs";
 
 export const metadata: Metadata = {
   title: "Life Archive",
-  description: "WhiskeyBlog 的公开摄影档案。",
+  description: "Sisyphe 的生活影像档案：分享现场、交流与活动合影，以及彩色报刊风格化影像。",
   alternates: { canonical: "/archive" },
 };
 
@@ -56,30 +55,5 @@ export default async function ArchivePage() {
     })
     : await getPublicArchivePhotographs();
 
-  return (
-    <div className="archive-page-shell">
-      <ExplorerHero eyebrow="04 / MAKER'S ARCHIVE" title="Life Archive" description="让光线、城市、路途与尚未命名的生活，慢慢留在档案里。" />
-      <div className="archive-collection painted-index-transition">
-        <div className="archive-collection-canvas site-container">
-          <header className="archive-collection-intro">
-            <div>
-              <p className="section-label">摄影札记 / 精选画面</p>
-              <p>一些不急于被解释的时刻：光线、城市、路途与正在发生的生活。</p>
-            </div>
-            <span>{String(photographs.length).padStart(2, "0")} / PUBLIC FRAMES</span>
-          </header>
-
-          {photographs.length ? (
-            <ArchiveMosaic photographs={photographs} />
-          ) : (
-            <section className="archive-empty" aria-label="摄影档案暂未发布">
-              <p className="section-label">整理中</p>
-              <h2>档案正在整理。</h2>
-              <p>新的照片会在被认真命名、描述和发布之后，出现在这里。</p>
-            </section>
-          )}
-        </div>
-      </div>
-    </div>
-  );
+  return <LifeArchive photographs={photographs} />;
 }

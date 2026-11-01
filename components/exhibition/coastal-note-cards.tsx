@@ -73,10 +73,10 @@ export function CoastalNoteCards() {
   }, []);
 
   const items = [
-    { title: zh ? "写下来的思考" : "FIELD NOTES", copy: zh ? "关于技术、工具与那些尚未成形的想法。" : "Technology, tools, and ideas still taking shape.", href: "/blog" },
-    { title: zh ? "正在做的事情" : "WORK IN PROGRESS", copy: zh ? "产品、实验，以及一路上的复盘。" : "Products, experiments, and what I learned along the way.", href: "/projects" },
-    { title: zh ? "屏幕之外" : "OFF THE SCREEN", copy: zh ? "保留真实的现场，也保留普通的一天。" : "Keeping the real moments, on stage and off screen.", href: "/archive" },
-    { title: zh ? "保持好奇的人" : "THE PERSON BEHIND IT", copy: zh ? "关于我、阅读，以及仍在远航的奥德赛时期。" : "About me, the books I read, and my Odyssey years.", href: "/about" },
+    { title: zh ? "写下来的" : "ON PAPER", copy: zh ? "读过的书，想过的问题，还有没想明白的部分。" : "Books I’ve read, questions I’ve sat with, and things I haven’t figured out.", href: "/blog" },
+    { title: zh ? "动手做的" : "IN THE MAKING", copy: zh ? "有了想做的东西，就试着把它做出来。" : "When an idea makes me want to build something, I give it a try.", href: "/projects" },
+    { title: zh ? "生活里的" : "EVERYDAY LIFE", copy: zh ? "活动现场，和一些想留下来的生活片段。" : "Events, and moments from everyday life I want to keep.", href: "/archive" },
+    { title: zh ? "关于我" : "ABOUT ME", copy: zh ? "我是 Whiskey，也叫 Sisyphe。在做事的过程中，慢慢认识自己。" : "I’m Whiskey, also Sisyphe. Getting to know myself through the things I do.", href: "/about" },
   ];
 
   return <section className="edition-note-cards" aria-label={zh ? "探索更多" : "Explore more"} ref={root}
@@ -89,7 +89,7 @@ export function CoastalNoteCards() {
         if (!(next instanceof Element) || !root.current?.contains(next.closest("a"))) control.current("hover", null);
       }}
       onFocus={() => control.current("focus", index)}>
-      <span>{String(index + 1).padStart(2, "0")} / WHISKEY’S JOURNAL</span>
+      <span>{String(index + 1).padStart(2, "0")} / SISYPHE</span>
       <h3>{item.title}</h3><p>{item.copy}</p><b aria-hidden="true">↗</b>
     </Link>)}
   </section>;

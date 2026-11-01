@@ -6,6 +6,7 @@ import "./coastal-paper-cards.css";
 import "./visual-language.css";
 import "katex/dist/katex.min.css";
 import "./reading.css";
+import "./home-editorial.css";
 import { LanguageProvider } from "@/components/language-provider";
 import { PublicScrollBoundary } from "@/components/exhibition/public-scroll-boundary";
 import { SiteVisualShell } from "@/components/site-visual-shell";

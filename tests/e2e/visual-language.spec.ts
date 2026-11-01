@@ -46,15 +46,15 @@ test("language switch selects English display and reading roles while retaining 
   await page.goto("/");
   await page.locator(".editorial-header-actions .language-toggle").click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.locator(".edition-cover-profile h2")).toContainText("CURIOUS");
+  await expect(page.locator(".edition-cover-profile h2")).toContainText("I’m Whiskey");
   await expect(page.locator(".edition-cover-profile h2")).toHaveCSS("line-height", /px$/);
   const display = await page.locator(".edition-cover-profile h2").evaluate(element => getComputedStyle(element).fontFamily);
-  expect(display.toLowerCase()).toContain("bodoni");
+  expect(display.toLowerCase()).toContain("lora");
   const reading = await page.locator(".edition-dropcap").evaluate(element => getComputedStyle(element).fontFamily);
   expect(reading.toLowerCase()).toContain("lora");
   await expect(page.locator(".edition-editorial-cover")).toBeVisible();
   await expect(page.locator("video")).toHaveCount(0);
   await page.locator(".editorial-header-actions .language-toggle").click();
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
-  await expect(page.locator(".edition-dropcap")).toHaveCSS("line-height", "33.3px");
+  await expect(page.locator(".edition-dropcap")).toHaveCSS("line-height", "33.15px");
 });

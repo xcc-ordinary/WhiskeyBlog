@@ -3,8 +3,8 @@ import { expect, test } from "@playwright/test";
 test("home presents the personal journal and saved project covers", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator("#home-title")).toHaveText("WHISKEY");
-  await expect(page.locator(".edition-editorial-cover")).toContainText("IDEAS.");
+  await expect(page.locator("#home-title")).toHaveText("SISYPHE");
+  await expect(page.locator(".edition-editorial-cover")).toContainText("家园已在身后");
   await expect(page.locator('.edition-teaser-dreambook img')).toHaveAttribute("src", /realm-watercolor-cream-blue-v1/);
   await expect(page.locator('.edition-teaser-dreambook img')).toHaveCSS("object-position", "50% 50%");
   await expect(page.locator('.edition-editorial-cover a')).toHaveAttribute("href", "/projects");

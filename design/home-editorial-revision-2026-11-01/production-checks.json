@@ -1,0 +1,159 @@
+{
+  "results": [
+    {
+      "lang": "zh",
+      "width": 320,
+      "scroll": 320,
+      "centerError": 0,
+      "mastheadCenterErrorPx": 0.23132418314615885,
+      "headerLeftError": 0,
+      "headerWidthError": 0,
+      "mottoBoxHeight": 261.96875,
+      "overflow": []
+    },
+    {
+      "lang": "zh",
+      "width": 390,
+      "scroll": 390,
+      "centerError": 0,
+      "mastheadCenterErrorPx": 0.0264056396484375,
+      "headerLeftError": 0,
+      "headerWidthError": 0,
+      "mottoBoxHeight": 243.484375,
+      "overflow": []
+    },
+    {
+      "lang": "zh",
+      "width": 768,
+      "scroll": 768,
+      "centerError": 0,
+      "mastheadCenterErrorPx": 0.057716482877731325,
+      "headerLeftError": 0,
+      "headerWidthError": 0,
+      "mottoBoxHeight": 380,
+      "overflow": []
+    },
+    {
+      "lang": "zh",
+      "width": 1024,
+      "scroll": 1024,
+      "centerError": 0,
+      "mastheadCenterErrorPx": 0.050065715685486796,
+      "headerLeftError": 0,
+      "headerWidthError": 0,
+      "mottoBoxHeight": 380,
+      "overflow": []
+    },
+    {
+      "lang": "zh",
+      "width": 1440,
+      "scroll": 1440,
+      "centerError": 0,
+      "mastheadCenterErrorPx": 0.5962829656898976,
+      "headerLeftError": 0,
+      "headerWidthError": 0,
+      "mottoBoxHeight": 381.5625,
+      "overflow": []
+    },
+    {
+      "lang": "zh",
+      "width": 1920,
+      "scroll": 1920,
+      "centerError": 0,
+      "mastheadCenterErrorPx": 0.7190382766723633,
+      "headerLeftError": 0,
+      "headerWidthError": 0,
+      "mottoBoxHeight": 422.1875,
+      "overflow": []
+    },
+    {
+      "lang": "zh",
+      "width": 2560,
+      "scroll": 2560,
+      "centerError": 0,
+      "mastheadCenterErrorPx": 0.7190382766723633,
+      "headerLeftError": 0,
+      "headerWidthError": 0,
+      "mottoBoxHeight": 422.1875,
+      "overflow": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "scroll": 320,
+      "centerError": 0,
+      "mastheadCenterErrorPx": 0.23132418314615885,
+      "headerLeftError": 0,
+      "headerWidthError": 0,
+      "mottoBoxHeight": 309.984375,
+      "overflow": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "scroll": 390,
+      "centerError": 0,
+      "mastheadCenterErrorPx": 0.0264056396484375,
+      "headerLeftError": 0,
+      "headerWidthError": 0,
+      "mottoBoxHeight": 274.984375,
+      "overflow": []
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "scroll": 768,
+      "centerError": 0,
+      "mastheadCenterErrorPx": 0.057716482877731325,
+      "headerLeftError": 0,
+      "headerWidthError": 0,
+      "mottoBoxHeight": 479.96875,
+      "overflow": []
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "scroll": 1024,
+      "centerError": 0,
+      "mastheadCenterErrorPx": 0.050065715685486796,
+      "headerLeftError": 0,
+      "headerWidthError": 0,
+      "mottoBoxHeight": 393.578125,
+      "overflow": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "scroll": 1440,
+      "centerError": 0,
+      "mastheadCenterErrorPx": 0.5962829656898976,
+      "headerLeftError": 0,
+      "headerWidthError": 0,
+      "mottoBoxHeight": 386.78125,
+      "overflow": []
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "scroll": 1920,
+      "centerError": 0,
+      "mastheadCenterErrorPx": 0.7190382766723633,
+      "headerLeftError": 0,
+      "headerWidthError": 0,
+      "mottoBoxHeight": 380,
+      "overflow": []
+    },
+    {
+      "lang": "en",
+      "width": 2560,
+      "scroll": 2560,
+      "centerError": 0,
+      "mastheadCenterErrorPx": 0.7190382766723633,
+      "headerLeftError": 0,
+      "headerWidthError": 0,
+      "mottoBoxHeight": 380,
+      "overflow": []
+    }
+  ],
+  "pageErrors": []
+}

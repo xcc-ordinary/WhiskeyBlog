@@ -1,0 +1,48 @@
+body.editorial-shell .coastal-site .life-archive-edition {
+  width: min(1600px, calc(100% - clamp(18px, 3.8vw, 64px) * 2));
+  margin-inline: auto; padding: 32px 0 60px; color: var(--wl-ink);
+  & .archive-edition-heading { padding-bottom: 36px; border-bottom: 1px solid var(--wl-rule-strong); }
+  & .section-label { font: 500 11px/1.6 var(--wl-ui); letter-spacing: .08em; color: var(--wl-accent-text); }
+  & .archive-edition-heading h1 { font: 700 clamp(52px, 8.4vw, 132px)/1.08 var(--wl-display); letter-spacing: -.055em; margin: 16px 0 18px; }
+  & .archive-edition-heading > p:last-child { font: 400 18px/1.8 var(--wl-reading); max-width: 40em; }
+  & .archive-print-collection { padding-block: 36px; border-bottom: 1px solid var(--wl-rule-strong); }
+  & .archive-print-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+  & .archive-print-heading h2 { font: 600 clamp(25px, 2.7vw, 40px)/1.4 var(--font-noto-serif), Georgia, serif; margin-top: 10px; letter-spacing: -.025em; }
+  & .archive-print-heading > span { font: 400 11px/1.6 var(--wl-ui); color: var(--wl-muted); white-space: nowrap; }
+  & .archive-print-grid { display: grid; grid-template-columns: minmax(0, 18fr) minmax(0, 9fr) minmax(0, 16fr); gap: 24px; }
+  & .archive-print-grid figure { min-width: 0; margin: 0; }
+  & .archive-print-grid figure > a { display: block; }
+  & .archive-print-grid img { display: block; width: 100%; height: auto; object-fit: contain; filter: none; border: 1px solid var(--wl-rule-strong); }
+  & .archive-print-grid figcaption { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; margin-top: 18px; }
+  & .archive-print-grid figcaption > span { font: 500 11px/1.8 var(--wl-ui); color: var(--wl-accent-text); }
+  & .archive-print-grid h3 { font: 600 clamp(19px, 1.8vw, 27px)/1.5 var(--font-noto-serif), Georgia, serif; margin: 0 0 8px; }
+  & .archive-print-grid p { font: 400 15px/1.9 var(--wl-reading); margin: 0; }
+  & .archive-print-grid figcaption a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font: 400 12px/1.6 var(--wl-ui); text-decoration: underline; text-underline-offset: 5px; }
+  & .archive-print-note { max-width: 65em; margin-top: 22px; font: 400 12px/1.9 var(--wl-ui); color: var(--wl-muted); }
+  & .archive-published-collection { padding-top: 36px; }
+  & .archive-published-empty { font: 400 16px/1.9 var(--wl-reading); color: var(--wl-muted); }
+  & .archive-mosaic { padding-top: 12px; }
+  & a:focus-visible { outline: 2px solid var(--wl-accent-text); outline-offset: 5px; }
+}
+body.editorial-shell:has(.life-archive-edition) .coastal-site #header .editorial-header-inner {
+  width: min(1600px, calc(100% - clamp(18px, 3.8vw, 64px) * 2)); max-width: none;
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  body.editorial-shell .coastal-site .life-archive-edition {
+    & .archive-print-grid { grid-template-columns: minmax(0, 9fr) minmax(0, 16fr); }
+    & .archive-print-grid figure:first-child { grid-column: 1 / -1; }
+  }
+}
+@media (max-width: 760px) {
+  body.editorial-shell .coastal-site .life-archive-edition {
+    padding-top: 22px;
+    & .archive-edition-heading { padding-bottom: 26px; }
+    & .archive-edition-heading > p:last-child { font-size: 16px; }
+    & .archive-print-heading { align-items: start; gap: 14px; }
+    & .archive-print-heading > span { font-size: 9px; padding-top: 2px; }
+    & .archive-print-heading h2 { font-size: 24px; }
+    & .archive-print-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    & .archive-print-grid figcaption { margin-top: 14px; }
+    & .archive-print-grid h3 { font-size: 23px; }
+  }
+}

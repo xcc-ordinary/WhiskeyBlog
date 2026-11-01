@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
+import { site } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "WhiskeyBlog",
-    short_name: "WhiskeyBlog",
-    description: "记录一名开发者持续学习与实践的个人网站。",
+    name: site.name,
+    short_name: site.name,
+    description: site.description,
     start_url: "/",
     display: "standalone",
     background_color: "#fdfbf7",

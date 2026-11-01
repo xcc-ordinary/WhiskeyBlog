@@ -1,0 +1,77 @@
+{
+  "checks": [
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "images": [
+        {
+          "src": "/_next/image?url=%2Fimages%2Feditorial%2Fsisyphe-speaking-print-v1.webp&w=3840&q=75",
+          "filter": "none",
+          "fit": "cover",
+          "loaded": true
+        },
+        {
+          "src": "/_next/image?url=%2Fimages%2Feditorial%2Fsisyphe-friends-print-v1.webp&w=3840&q=75",
+          "filter": "none",
+          "fit": "contain",
+          "loaded": true
+        },
+        {
+          "src": "/_next/image?url=%2Fimages%2Feditorial%2Fsisyphe-conversation-print-v1.webp&w=3840&q=75",
+          "filter": "none",
+          "fit": "contain",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "images": [
+        {
+          "src": "/_next/image?url=%2Fimages%2Feditorial%2Fsisyphe-speaking-print-v1.webp&w=3840&q=75",
+          "filter": "none",
+          "fit": "cover",
+          "loaded": true
+        },
+        {
+          "src": "/_next/image?url=%2Fimages%2Feditorial%2Fsisyphe-friends-print-v1.webp&w=3840&q=75",
+          "filter": "none",
+          "fit": "contain",
+          "loaded": true
+        },
+        {
+          "src": "/_next/image?url=%2Fimages%2Feditorial%2Fsisyphe-conversation-print-v1.webp&w=3840&q=75",
+          "filter": "none",
+          "fit": "contain",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "images": [
+        {
+          "src": "/_next/image?url=%2Fimages%2Feditorial%2Fsisyphe-speaking-print-v1.webp&w=3840&q=75",
+          "filter": "none",
+          "fit": "cover",
+          "loaded": true
+        },
+        {
+          "src": "/_next/image?url=%2Fimages%2Feditorial%2Fsisyphe-friends-print-v1.webp&w=3840&q=75",
+          "filter": "none",
+          "fit": "contain",
+          "loaded": true
+        },
+        {
+          "src": "/_next/image?url=%2Fimages%2Feditorial%2Fsisyphe-conversation-print-v1.webp&w=3840&q=75",
+          "filter": "none",
+          "fit": "contain",
+          "loaded": true
+        }
+      ]
+    }
+  ],
+  "pageErrors": []
+}

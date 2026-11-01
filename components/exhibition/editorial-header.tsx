@@ -71,9 +71,9 @@ export function EditorialHeader(): JSX.Element {
     <header className="editorial-header" id="header">
       <div className="site-container editorial-header-inner">
         <Link className="site-mark site-logo-link" href="/" aria-label={`${site.name} 首页`}>
-          <span className="home-wordmark" aria-hidden="true">{pathname === "/" ? "W" : "Whiskey"}<em>.</em></span><span className="coastal-wordmark-note">{language === "zh" ? "学生 · 创作者" : "STUDENT & MAKER"}</span>
+          <span className="home-wordmark" aria-hidden="true">{pathname === "/" ? "S" : "Sisyphe"}<em>.</em></span><span className="coastal-wordmark-note">{language === "zh" ? "学生 · 创作者" : "STUDENT & MAKER"}</span>
         </Link>
-        {!pathname.startsWith("/studio") && !pathname.startsWith("/auth") && <span className="edition-header-center">The Personal Journal</span>}
+        {!pathname.startsWith("/studio") && !pathname.startsWith("/auth") && <span className="edition-header-center">Sisyphe</span>}
         <div className="editorial-header-actions">
           <nav className="editorial-desktop-nav" aria-label="主导航">
             <ul>{links.map((item, index) => <li key={item.href}><Link aria-current={(item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)) ? "page" : undefined} className="liquid-glass-nav-link" href={item.href}>{content.navigation[index] ?? item.label}</Link></li>)}</ul>

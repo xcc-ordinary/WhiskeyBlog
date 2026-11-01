@@ -12,7 +12,7 @@ type Phase = "idle" | "preparing" | "covering" | "covered" | "revealing";
 function Work({ work, active, eager }: { work: EditionWork; active: boolean; eager: boolean }) {
   const [failed, setFailed] = useState(false);
   return <Link className={`edition-work-teaser edition-teaser-${work.id === "dreambook-realm" ? "dreambook" : work.id}`} href={work.href} data-active={active} aria-hidden={!active || undefined} inert={!active} tabIndex={active ? undefined : -1}>
-    <span className="edition-teaser-image" data-cover-fit={work.coverFit}>{failed ? <span className="edition-cover-unavailable" role="img" aria-label={`${work.alt} · 封面暂不可用`}><span>THE PERSONAL JOURNAL</span><strong>{work.name}</strong><small>封面暂不可用 / COVER UNAVAILABLE</small></span> : <Image src={work.image} alt={work.alt} fill style={{ objectFit: work.coverFit, objectPosition: work.coverPosition }} sizes="(max-width: 760px) calc(100vw - 40px), 42vw" loading={eager ? "eager" : "lazy"} onError={() => setFailed(true)} />}</span>
+    <span className="edition-teaser-image" data-cover-fit={work.coverFit}>{failed ? <span className="edition-cover-unavailable" role="img" aria-label={`${work.alt} · 封面暂不可用`}><span>SISYPHE</span><strong>{work.name}</strong><small>封面暂不可用 / COVER UNAVAILABLE</small></span> : <Image src={work.image} alt={work.alt} fill style={{ objectFit: work.coverFit, objectPosition: work.coverPosition }} sizes="(max-width: 760px) calc(100vw - 40px), 42vw" loading={eager ? "eager" : "lazy"} onError={() => setFailed(true)} />}</span>
     <span className="edition-teaser-title">{work.name}<small>{work.tag}</small></span>
     <span className="edition-teaser-description">{work.description}</span>
   </Link>;
