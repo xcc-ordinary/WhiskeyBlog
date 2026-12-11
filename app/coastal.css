@@ -198,12 +198,26 @@ body:has(.coastal-site) .coastal-site #header .editorial-header-inner{width:min(
 }
 @media(prefers-reduced-motion:reduce){.coastal-site *,.coastal-site *::before,.coastal-site *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-/* The same journal masthead across all public routes. */
-body:has(.coastal-site) .coastal-site #header .editorial-header-inner{width:calc(100% - 64px);min-height:100px;border-bottom:1px solid var(--wl-rule);max-width:none;position:relative}
-.coastal-site #header .home-wordmark{font:italic 700 25px var(--font-lora),Georgia,serif;letter-spacing:-1.3px}
-.coastal-site #header .coastal-wordmark-note,.coastal-site #header .editorial-desktop-nav{display:none}
-.coastal-site #header .editorial-header-actions{margin-left:auto;margin-right:65px}
-.coastal-site #header .edition-header-center{position:absolute;left:50%;transform:translateX(-50%);font:italic 700 24px var(--font-lora),Georgia,serif;letter-spacing:-1px;white-space:nowrap}
-.coastal-site #header button.editorial-mobile-index{display:block!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;min-width:44px;min-height:44px;padding:12px 0;font-size:0;overflow:visible!important;transform:none!important}
+/* The same journal masthead across all public routes. Desktop carries the
+   primary navigation; the drawer trigger is reserved for narrow screens. */
+body:has(.coastal-site) .coastal-site #header .editorial-header-inner{width:calc(100% - 64px);min-height:68px;border-bottom:1px solid var(--wl-rule);max-width:none;position:relative}
+.coastal-site #header .home-wordmark{font:italic 700 24px/1 var(--font-lora),Georgia,serif;letter-spacing:-1.2px}
+.coastal-site #header .coastal-wordmark-note{display:none}
+.coastal-site #header .site-logo-link{min-width:44px;min-height:44px}
+.coastal-site #header .editorial-header-actions{margin-left:auto;gap:26px}
+.coastal-site #header .editorial-desktop-nav{display:block}
+.coastal-site #header .editorial-desktop-nav ul{display:flex;align-items:center;gap:10px}
+.coastal-site #header .liquid-glass-nav-link{padding-inline:8px}
+.coastal-site #header .liquid-glass-nav-link::after{left:8px;right:8px;bottom:9px}
+.coastal-site #header .language-toggle{min-width:44px;justify-content:center;font-size:var(--wl-micro)!important}
+.coastal-site #header button.editorial-mobile-index{display:none!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;min-width:44px;min-height:44px;padding:12px 0;font-size:0;overflow:visible!important;transform:none!important}
 .coastal-site #header button.editorial-mobile-index::before,.coastal-site #header button.editorial-mobile-index::after{content:"";position:static!important;inset:auto!important;display:block;width:34px;height:1px!important;margin:6px 0;background:var(--wl-ink)!important;box-shadow:none!important;filter:none!important;opacity:1!important;border-radius:0!important}
-@media(max-width:760px){body:has(.coastal-site) .coastal-site #header .editorial-header-inner{width:calc(100% - 36px);min-height:77px;gap:10px}.coastal-site #header .home-wordmark{font-size:21px}.coastal-site #header .edition-header-center{font-size:16px}.coastal-site #header .editorial-header-actions{margin-right:10px}.coastal-site #header .language-toggle{font-size:10px;padding:8px!important}.coastal-site #header button.editorial-mobile-index{min-width:30px}.coastal-site #header button.editorial-mobile-index::before,.coastal-site #header button.editorial-mobile-index::after{width:25px}}
+@media(max-width:760px){
+ body:has(.coastal-site) .coastal-site #header .editorial-header-inner{width:calc(100% - 36px);min-height:64px;gap:10px}
+ .coastal-site #header .home-wordmark{font-size:22px}
+ .coastal-site #header .editorial-desktop-nav{display:none}
+ .coastal-site #header .editorial-header-actions{margin-right:6px}
+ .coastal-site #header .language-toggle{font-size:12px;padding:8px!important}
+ .coastal-site #header button.editorial-mobile-index{display:block!important;min-width:44px}
+ .coastal-site #header button.editorial-mobile-index::before,.coastal-site #header button.editorial-mobile-index::after{width:26px}
+}
