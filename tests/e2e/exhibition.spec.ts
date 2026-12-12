@@ -4,10 +4,11 @@ test("home presents the personal journal and saved project covers", async ({ pag
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator("#home-title")).toHaveText("SISYPHE");
-  await expect(page.locator(".edition-editorial-cover")).toContainText("家园已在身后");
-  await expect(page.locator('.edition-teaser-dreambook img')).toHaveAttribute("src", /realm-watercolor-cream-blue-v1/);
-  await expect(page.locator('.edition-teaser-dreambook img')).toHaveCSS("object-position", "50% 50%");
-  await expect(page.locator('.edition-editorial-cover a')).toHaveAttribute("href", "/projects");
+  await expect(page.locator(".doc-epigraph")).toContainText("家园已在身后");
+  const cover = page.locator('a.doc-figmedia[href="/projects/dreambook-realm"] img');
+  await expect(cover).toHaveAttribute("src", /realm-watercolor-cream-blue-v1/);
+  await expect(cover).toHaveCSS("object-position", "50% 50%");
+  await expect(page.locator('.doc-linkline a[href="/projects"]')).toHaveText("看看我做的东西");
 });
 
 test("about, notes and archive retain their public landmarks", async ({ page }) => {
@@ -23,7 +24,7 @@ test("about, notes and archive retain their public landmarks", async ({ page }) 
 test("life preview reads published archive images and returns focus", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const trigger = page.getByRole("button", { name: "打开生活档案", exact: true });
+  const trigger = page.getByRole("button", { name: "翻看生活档案", exact: true });
   await trigger.click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
@@ -50,13 +51,12 @@ test("desktop glide respects reduced motion and public hash navigation", async (
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-smooth-scroll", "enabled");
-  const skip = page.getByRole("button", { name: "跳过入场" });
-  if (await skip.isVisible()) await skip.click();
-  await page.evaluate(() => { window.location.hash = "selected-work"; });
-  await expect(page.locator("#selected-work")).toBeInViewport();
+  await page.waitForFunction(() => document.body.style.overflow !== "hidden", undefined, { timeout: 15_000 });
+  await page.evaluate(() => { window.location.hash = "doc-work"; });
+  await expect(page.locator("#doc-work")).toBeInViewport();
   await page.goBack();
   await page.goForward();
-  await expect(page.locator("#selected-work")).toBeInViewport();
+  await expect(page.locator("#doc-work")).toBeInViewport();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
   await expect(page.locator("html")).not.toHaveAttribute("data-smooth-scroll", "enabled");
@@ -74,8 +74,7 @@ test("a wide coarse-pointer device leaves document scrolling native", async ({ p
   await page.setViewportSize({ width: 1024, height: 768 });
   await page.goto("/");
   await expect(page.locator(".coastal-edition")).toHaveAttribute("data-hydrated", "true");
-  const skip = page.getByRole("button", { name: "跳过入场" });
-  if (await skip.isVisible()) await skip.click();
+  await page.waitForFunction(() => document.body.style.overflow !== "hidden", undefined, { timeout: 15_000 });
   await expect(page.locator("html")).not.toHaveAttribute("data-smooth-scroll", "enabled");
   await page.evaluate(() => window.scrollTo(0, 240));
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(120);
@@ -84,7 +83,7 @@ test("a wide coarse-pointer device leaves document scrolling native", async ({ p
 test("featured artwork leads to the saved project case page", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.locator(".edition-teaser-dreambook").click();
+  await page.locator('a.doc-figtitle[href="/projects/dreambook-realm"]').click();
   await expect(page).toHaveURL(/\/projects\/dreambook-realm$/);
   await expect(page.getByRole("heading", { level: 1, name: "藏梦书境" })).toBeVisible();
   await expect(page.locator(".blog-article-reading-layout > .prose")).toContainText("一个把难以言说的情绪收进书页的阅读陪伴项目");

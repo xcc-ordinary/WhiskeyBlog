@@ -7,9 +7,8 @@ test("a project click carries its artwork on a torn paper sheet and releases the
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/");
   await expect(page.locator(".coastal-edition")).toHaveAttribute("data-hydrated", "true");
-  const skip = page.getByRole("button", { name: "跳过入场" });
-  if (await skip.isVisible()) await skip.click();
-  await page.locator(".edition-teaser-listenband").click();
+  await page.waitForFunction(() => document.body.style.overflow !== "hidden", undefined, { timeout: 15_000 });
+  await page.locator('a.doc-figmedia[href="/projects/listenband"]').click();
   const curtain = page.locator(".journal-page-transition");
   await expect(curtain).toHaveAttribute("data-state", "covering");
   await expect(curtain.locator("img")).toHaveAttribute("src", /listenband-editorial/);
@@ -26,7 +25,7 @@ test("a project click carries its artwork on a torn paper sheet and releases the
 test("reduced motion and keyboard navigation bypass the paper sheet", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.locator(".edition-teaser-listenband").click();
+  await page.locator('a.doc-figmedia[href="/projects/listenband"]').click();
   await expect(page).toHaveURL(/\/projects\/listenband$/);
   await expect(page.locator(".journal-page-transition")).toHaveAttribute("data-state", "idle");
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -39,9 +38,8 @@ test("reduced motion and keyboard navigation bypass the paper sheet", async ({ p
 test("a failed artwork request still completes the transition and leaves links usable", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".coastal-edition")).toHaveAttribute("data-hydrated", "true");
-  const skip = page.getByRole("button", { name: "跳过入场" });
-  if (await skip.isVisible()) await skip.click();
-  const card = page.locator(".edition-teaser-listenband");
+  await page.waitForFunction(() => document.body.style.overflow !== "hidden", undefined, { timeout: 15_000 });
+  const card = page.locator('a.doc-figmedia[href="/projects/listenband"]');
   await card.locator("img").evaluate(image => { image.removeAttribute("srcset"); image.setAttribute("src", "/missing-transition-artwork.png"); });
   await card.click();
   await expect(page.locator(".journal-transition-label")).toBeVisible();
@@ -58,7 +56,7 @@ test("a newly saved MDX project enters home, directory and the same article rend
     await writeFile(file, `---\ntitle: "自动同步验证"\ndescription: "保存一次，所有入口读取同一份内容。"\ndate: "2026-10-18"\ntags: ["验证"]\nslug: "${slug}"\ncoverFit: contain\n---\n\n## 项目过程\n\n正文含有 **粗体** 和 [项目链接](https://github.com/xcc-ordinary/ListenBand)。\n\n![封面回退](/images/projects/listenband-editorial-cream-navy-v1.png)\n\n- 第一项\n- 第二项\n`, { flag: "wx" });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
-    const teaser = page.locator(`.edition-work-teaser[href="/projects/${slug}"]`);
+    const teaser = page.locator(`.doc-sec--work .doc-fig:has(a[href="/projects/${slug}"])`);
     await expect(teaser).toContainText("自动同步验证");
     await expect(teaser.locator("img")).toHaveCSS("object-fit", "contain");
     await page.goto("/projects");

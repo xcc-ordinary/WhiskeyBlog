@@ -13,10 +13,17 @@ export function LumiReplyPreview({ zh, groupLabel, tone, onToneChange }: { zh: b
   const [localTone, setLocalTone] = useState(0);
   const selected = tone ?? localTone;
   function choose(next: number) { setLocalTone(next); onToneChange?.(next); }
-  return <div className="home-reply-preview">
-    <div className="home-reply-source"><span>{zh ? "收到一条消息" : "A message arrives"}</span><p>{zh ? "“今天有点累，想自己待一会儿。”" : "“I’m tired today. I’d like some time on my own.”"}</p></div>
-    <div className="home-reply-result"><span>{zh ? "让回应更有分寸" : "Make room for a thoughtful reply"}</span><p aria-live="polite">{zh ? examples[selected].reply : examples[selected].translation}</p></div>
-    <div className="home-reply-choices" role="group" aria-label={groupLabel ?? (zh ? "选择回复语气" : "Choose a reply tone")}>{examples.map((item, index) => <button key={item.en} type="button" aria-pressed={selected === index} onClick={() => choose(index)}>{zh ? item.zh : item.en}</button>)}</div>
-    <small>{zh ? "交互样例 · 预设回复" : "Interactive example · Preset replies"}</small>
-  </div>;
+  return <>
+    <div className="doc-row">
+      <p className="doc-main doc-msg">{zh ? "“今天有点累，想自己待一会儿。”" : "“I’m tired today. I’d like some time on my own.”"}</p>
+      <p className="doc-note">{zh ? "收到一条消息" : "A message arrives"}</p>
+    </div>
+    <div className="doc-row">
+      <p className="doc-main" aria-live="polite">{zh ? examples[selected].reply : examples[selected].translation}</p>
+      <div className="doc-note">
+        <p>{zh ? "让回应更有分寸" : "Make room for a thoughtful reply"}</p>
+        <div className="doc-tones" role="group" aria-label={groupLabel ?? (zh ? "选择回复语气" : "Choose a reply tone")}>{examples.map((item, index) => <button key={item.en} type="button" aria-pressed={selected === index} onClick={() => choose(index)}>{zh ? item.zh : item.en}</button>)}</div>
+      </div>
+    </div>
+  </>;
 }

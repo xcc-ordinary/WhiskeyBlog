@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Lora, Noto_Serif_SC, Bodoni_Moda } from "next/font/google";
 import "./globals.css";
+import "./monograph-tokens.css";
 import "./coastal.css";
-import "./coastal-paper-cards.css";
+import "./coastal-scroll.css";
 import "./visual-language.css";
 import "katex/dist/katex.min.css";
 import "./reading.css";

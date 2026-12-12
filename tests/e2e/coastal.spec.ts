@@ -3,40 +3,19 @@ import { expect, test } from "@playwright/test";
 test("coastal home preserves language, reply choices, project routes and archive data", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator(".edition-editorial-cover")).toBeVisible();
+  await expect(page.locator(".doc-epigraph")).toBeVisible();
   await expect(page.locator("#home-title")).toContainText("SISYPHE");
-  const live = page.getByRole("article", { name: "Lumi 交互样例" });
+  await expect(page.locator('a.doc-figtitle[href="/projects/dreambook-realm"]')).toHaveText("藏梦书境");
+  const live = page.locator(".doc-example");
   await live.getByRole("button", { name: "稳重关心" }).click();
-  await expect(live.locator(".home-reply-result")).toContainText("辛苦了，好好休息");
-  await page.locator('[data-room-trigger="lumi"]').first().click();
-  const replies = page.getByRole("group", { name: "选择回复语气" });
-  await expect(replies.getByRole("button", { name: "稳重关心" })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("dialog").locator(".home-reply-result")).toContainText("辛苦了，好好休息");
-  await replies.getByRole("button", { name: "尊重边界" }).click();
-  await expect(page.locator('.home-project-1 .home-project-read')).toHaveAttribute("href", "/projects/lumi");
-  await page.getByRole("button", { name: "关闭预览", exact: true }).click();
-  await expect(live.getByRole("button", { name: "尊重边界" })).toHaveAttribute("aria-pressed", "true");
-  await page.locator('[data-room-trigger="dreambook"]').first().click();
-  await expect(page.locator('.home-project-0 .home-project-read')).toHaveAttribute("href", "/projects/dreambook-realm");
-  await page.getByRole("button", { name: "关闭预览", exact: true }).click();
-  await page.locator('[data-room-trigger="life"]').last().click();
+  await expect(live.locator('[aria-live="polite"]')).toContainText("辛苦了，好好休息");
+  await page.locator('[data-room-trigger="life"]').click();
   await expect(page.locator(".home-life .home-photo")).toHaveCount(2);
   await page.getByRole("button", { name: "关闭预览", exact: true }).click();
   await page.locator(".editorial-header-actions .language-toggle").click();
-  await page.locator('[data-room-trigger="lumi"]').first().click();
-  await expect(page.getByRole("group", { name: "Choose a reply tone" })).toBeVisible();
-  await expect(page.locator(".home-project-read").first()).toContainText("Read the story");
-});
-
-test("featured works switch numbered editions without scrolling the page sideways", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  const spread = page.locator(".edition-newspaper");
-  await spread.locator('.edition-issue-arrows button').last().click();
-  await expect(spread.getByRole("status")).toContainText("2 /");
-  await expect(spread).toHaveAttribute("data-phase", "idle");
-  await expect(spread.locator('.edition-work-teaser[data-active=true]')).toHaveCount(2);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1280);
+  await expect(live.getByRole("group", { name: "Try Lumi reply tones" })).toBeVisible();
+  await expect(live.getByRole("button", { name: "Caring" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('a.doc-figtitle[href="/projects/dreambook-realm"]')).toHaveText("DREAMBOOK");
 });
 
 test("mobile directory restores focus and navigates to existing pages", async ({ page }) => {

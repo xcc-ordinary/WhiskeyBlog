@@ -25,7 +25,7 @@ test("home work frames are equal across differently proportioned images", async 
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/");
-    const sizes = await page.locator(".edition-teaser-image").evaluateAll(elements => elements.map(element => ({ width: element.clientWidth, height: element.clientHeight })));
+    const sizes = await page.locator(".doc-sec--work .doc-figmedia").evaluateAll(elements => elements.map(element => ({ width: element.clientWidth, height: element.clientHeight })));
     expect(sizes.length).toBeGreaterThan(1);
     for (const size of sizes) {
       expect(Math.abs(size.width - sizes[0].width)).toBeLessThanOrEqual(1);

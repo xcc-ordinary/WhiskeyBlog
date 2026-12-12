@@ -53,7 +53,7 @@ export function CoastalPageTransition() {
           controller.current = createProjectPaperTransition(element!);
         }
         const image = link.querySelector("img");
-        const title = link.querySelector(".edition-teaser-title, h2, h3")?.textContent ?? link.textContent ?? undefined;
+        const title = link.querySelector(".doc-figtitle, h2, h3")?.textContent || link.textContent || link.ariaLabel || undefined;
         const imageUrl = image ? new URL(image.currentSrc || image.src, location.href) : undefined;
         const artwork = imageUrl?.origin === location.origin && imageUrl.pathname === "/_next/image" ? imageUrl.searchParams.get("url") ?? imageUrl.href : imageUrl?.href;
         await controller.current.cover({ image: artwork, title });
