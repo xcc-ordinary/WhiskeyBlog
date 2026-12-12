@@ -1,0 +1,84 @@
+{
+  "app/blog/journal-index.css": {
+    "font shorthand": 10,
+    "off-scale font-size": 3,
+    "unapproved border-radius": 1
+  },
+  "app/coastal.css": {
+    "raw font-family": 1,
+    "font shorthand": 17,
+    "off-scale font-size": 58,
+    "unapproved border-radius": 8
+  },
+  "app/globals.css": {
+    "raw font-family": 29,
+    "font shorthand": 34,
+    "off-scale font-size": 191,
+    "unapproved border-radius": 36
+  },
+  "app/home-editorial.css": {
+    "font shorthand": 3,
+    "off-scale font-size": 1
+  },
+  "app/reading.css": {
+    "raw font-family": 3,
+    "font shorthand": 17,
+    "off-scale font-size": 25,
+    "unapproved border-radius": 7
+  },
+  "app/studio/studio.css": {
+    "font shorthand": 64,
+    "off-scale font-size": 70,
+    "unapproved border-radius": 25
+  },
+  "app/visual-language.css": {
+    "raw font-family": 11,
+    "font shorthand": 1,
+    "off-scale font-size": 9,
+    "unapproved border-radius": 1
+  },
+  "components/exhibition/asymmetrical-parallax-gallery.module.css": {
+    "unapproved border-radius": 1
+  },
+  "components/exhibition/coastal-about.css": {
+    "font shorthand": 9,
+    "off-scale font-size": 8
+  },
+  "components/exhibition/coastal-edition.css": {
+    "raw font-family": 1,
+    "font shorthand": 3,
+    "off-scale font-size": 6,
+    "unapproved border-radius": 2
+  },
+  "components/exhibition/coastal-preview.css": {
+    "font shorthand": 3,
+    "off-scale font-size": 12,
+    "unapproved border-radius": 1
+  },
+  "components/exhibition/coastal-project-books.css": {
+    "font shorthand": 10,
+    "off-scale font-size": 6
+  },
+  "components/exhibition/journal-page-transition.css": {
+    "font shorthand": 1
+  },
+  "components/exhibition/life-archive.css": {
+    "font shorthand": 11,
+    "off-scale font-size": 4
+  },
+  "components/exhibition/living-scene.module.css": {
+    "font shorthand": 1,
+    "off-scale font-size": 4,
+    "unapproved border-radius": 3
+  },
+  "components/exhibition/scene-integration.css": {
+    "off-scale font-size": 2,
+    "unapproved border-radius": 1
+  },
+  "components/studio/markdown-preview.css": {
+    "off-scale font-size": 1
+  },
+  "components/studio/project-editor.css": {
+    "off-scale font-size": 3
+  }
+}

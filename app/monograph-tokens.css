@@ -1,0 +1,63 @@
+/* The one place the typeset document is allowed to name a font, a size, a space or a rule.
+   Everything below the masthead reads from these tokens. scripts/check-typography.mjs enforces it. */
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/cmu-serif-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/cmu-serif-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-400.woff2") format("woff2");
+}
+
+:root {
+  /* Muted is one step darker than the live palette so it clears 4.5:1 on paper. */
+  --doc-paper: #f4f1e9;
+  --doc-panel: #faf8f3;
+  --doc-ink: #243743;
+  --doc-body: #303a3d;
+  --doc-muted: #5a6260;
+  --doc-accent: #8e5c46;
+  --doc-rule: #d8d5cc;
+  --doc-rule-heavy: #243743;
+
+  /* Three roles. Latin and figures in CMU Serif, Chinese in Noto Serif SC, metadata in mono. */
+  --doc-serif: "CMU Serif", var(--font-noto-serif), serif;
+  --doc-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Five-step modular scale, ratio 1.5 from 12px. Identical at every viewport. */
+  --doc-t-meta: 12px;
+  --doc-t-body: 18px;
+  --doc-t-h2: 27px;
+  --doc-t-h1: 40.5px;
+  --doc-t-display: 60.75px;
+
+  --doc-lh-body: 1.75;
+  --doc-lh-tight: 1.2;
+
+  /* Spacing shares the type ratio, so vertical rhythm and type stay locked. */
+  --doc-s1: 9px;
+  --doc-s2: 18px;
+  --doc-s3: 27px;
+  --doc-s4: 40.5px;
+  --doc-s5: 60.75px;
+
+  /* booktabs rule weights */
+  --doc-rule-heavy-w: 1.5px;
+  --doc-rule-light-w: 0.5px;
+}
