@@ -25,7 +25,7 @@ function DocFigure({ work, zh }: { work: Work; zh: boolean }) {
   return <figure className="doc-main doc-fig">
     <Link className="doc-figmedia" href={work.href} aria-label={work.name}>{failed
       ? <span className="doc-figmissing" role="img" aria-label={`${work.alt} · ${zh ? "封面暂不可用" : "cover unavailable"}`}>{zh ? "封面暂不可用" : "COVER UNAVAILABLE"}</span>
-      : <Image src={work.image} alt={work.alt} fill sizes="(max-width: 900px) calc(100vw - 54px), 641px" style={{ objectFit: work.coverFit, objectPosition: work.coverPosition }} onError={() => setFailed(true)} />}</Link>
+      : <Image src={work.image} alt={work.alt} fill sizes="(max-width: 900px) calc(100vw - 90px), 641px" style={{ objectFit: work.coverFit, objectPosition: work.coverPosition }} onError={() => setFailed(true)} />}</Link>
     <figcaption><span className="doc-fignum" /><Link className="doc-figtitle" href={work.href}>{work.name}</Link></figcaption>
     <p className="doc-figbody">{work.description}</p>
   </figure>;
@@ -118,7 +118,7 @@ export function CoastalEdition({ projects, openRoom }: { projects: ProjectSummar
         <div className="doc-example">
           <div className="doc-row"><p className="doc-main doc-exhead">{zh ? "交互样例 · 预设回复" : "Interactive example · Preset replies"}</p></div>
           <LumiReplyPreview zh={zh} groupLabel={zh ? "试用 Lumi 回复语气" : "Try Lumi reply tones"} />
-          <div className="doc-row"><p className="doc-main doc-linkline"><Link href="/projects/lumi">{zh ? "详见 LUMI 项目" : "See the LUMI project"} →</Link></p></div>
+          <div className="doc-row"><p className="doc-main doc-linkline"><Link href="/projects/lumi">{zh ? "详见 LUMI 项目" : "See the LUMI project"}</Link></p></div>
         </div>
       </section>
 

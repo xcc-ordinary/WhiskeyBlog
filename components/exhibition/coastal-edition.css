@@ -18,7 +18,6 @@ body:has(.coastal-edition) .editorial-mobile-index[aria-expanded=true]::after {t
 .coastal-edition button,.coastal-edition a {-webkit-tap-highlight-color:transparent;}
 .coastal-edition button {color:inherit;cursor:pointer;}
 .coastal-edition :is(a,button):focus-visible {outline:2px solid var(--wl-accent);outline-offset:5px;}
-.coastal-edition h1,.coastal-edition h2,.coastal-edition h3,.coastal-edition p {margin:0;}
 .coastal-edition-host.summer-portal #home-title.edition-masthead {background:var(--wl-ink);color:var(--wl-paper);font:900 34vw/.87 var(--font-edition-display),Georgia,serif;letter-spacing:-2.6vw;padding:.7vw .2vw 1.4vw;margin:0;overflow:hidden;width:100%;}
 @media(min-width:1800px){.coastal-edition {max-width:2000px;margin:auto;}.coastal-edition-host.summer-portal #home-title.edition-masthead{font-size:680px;letter-spacing:-52px;}}
 @media(max-width:760px){

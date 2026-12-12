@@ -1,5 +1,5 @@
-/* The typeset document below the masthead. Layout only: every size, space, rule and colour is a token
-   from monograph-tokens.css, and scripts/check-typography.mjs fails on anything else. */
+/* The typeset document below the masthead. Every size, space, rule and colour is a token from
+   monograph-tokens.css. scripts/check-typography.mjs fails on a raw font, an off-scale size or a radius. */
 
 .monograph {
   counter-reset: section figure;
@@ -17,9 +17,9 @@
   -webkit-font-smoothing: antialiased;
 }
 
-.monograph :is(h2, h3, p, ol, ul, figure, figcaption, dl, dd) { margin: 0; }
-.monograph :is(ol, ul) { padding: 0; list-style: none; }
-.monograph :is(a, button):focus-visible { outline: 2px solid var(--doc-ink); outline-offset: 3px; }
+/* :where, not :is, so this reset stays below every .doc-* rule that sets a margin. */
+.monograph :where(h2, h3, p, ol, ul, figure, figcaption, dl, dd) { margin: 0; }
+.monograph :where(ol, ul) { padding: 0; list-style: none; }
 
 .monograph a {
   color: var(--doc-accent);
@@ -27,8 +27,6 @@
   text-decoration-thickness: var(--doc-rule-light-w);
   text-underline-offset: calc(var(--doc-s1) / 3);
 }
-
-/* ── opening matter ──────────────────────────────────────────── */
 
 .doc-opening {
   padding: var(--doc-s4) 0 var(--doc-s3);
@@ -44,8 +42,7 @@
   color: var(--doc-muted);
 }
 
-/* ── the page grid: one reading measure, one margin for notes ── */
-
+/* One reading measure, one margin for notes. */
 .doc-row,
 .doc-sechead {
   display: grid;
@@ -64,8 +61,6 @@
 .doc-sec--work .doc-row + .doc-row { margin-top: var(--doc-s4); }
 .doc-block,
 .doc-sec { margin-top: var(--doc-s5); }
-
-/* ── section heads and sidenotes ─────────────────────────────── */
 
 .doc-sec { counter-increment: section; }
 
@@ -100,8 +95,6 @@
 .doc-meta { font-family: var(--doc-mono); }
 .doc-tag { color: var(--doc-ink); }
 
-/* ── reading column ──────────────────────────────────────────── */
-
 .doc-main p {
   text-align: justify;
   text-justify: inter-character;
@@ -130,8 +123,6 @@
 }
 
 .doc-linkline { margin-top: var(--doc-s2); }
-
-/* ── figures ─────────────────────────────────────────────────── */
 
 .doc-fig { counter-increment: figure; }
 .doc-fig > img { display: block; width: 100%; height: auto; }
@@ -162,7 +153,7 @@
 .monograph a.doc-figtitle:hover { color: var(--doc-accent); text-decoration-color: var(--doc-accent); }
 .doc-figbody { margin-top: var(--doc-s1); }
 
-.doc-textlink {
+.monograph .doc-textlink {
   padding: 0;
   border: 0;
   background: none;
@@ -191,8 +182,6 @@
   align-items: start;
 }
 
-/* ── bibliography ────────────────────────────────────────────── */
-
 .doc-bib {
   counter-reset: bib;
   margin-top: var(--doc-s3);
@@ -218,8 +207,7 @@
 .doc-bibkey { font-weight: 700; color: var(--doc-ink); }
 .doc-bib li p + p { margin-top: var(--doc-s1); }
 
-/* ── LUMI, as a LaTeX example environment ────────────────────── */
-
+/* Modelled on LaTeX's example environment. */
 .doc-example { position: relative; }
 
 .doc-example::before {
@@ -264,8 +252,6 @@
   border-bottom-color: var(--doc-accent);
 }
 
-/* ── closing matter ──────────────────────────────────────────── */
-
 .doc-contact {
   padding-top: var(--doc-s4);
   border-top: var(--doc-rule-light-w) solid var(--doc-rule);
@@ -280,8 +266,6 @@
   font-size: var(--doc-t-meta);
   color: var(--doc-muted);
 }
-
-/* ── narrow: the margin folds into the reading column ────────── */
 
 @media (max-width: 900px) {
   .monograph { padding: var(--doc-s4) var(--doc-s3) 0; }

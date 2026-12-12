@@ -36,7 +36,6 @@
   --doc-rule: #d8d5cc;
   --doc-rule-heavy: #243743;
 
-  /* Three roles. Latin and figures in CMU Serif, Chinese in Noto Serif SC, metadata in mono. */
   --doc-serif: "CMU Serif", var(--font-noto-serif), serif;
   --doc-mono: "JetBrains Mono", ui-monospace, monospace;
 

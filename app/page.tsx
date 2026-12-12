@@ -19,5 +19,10 @@ export default async function Home() {
     ? await getPublicArchivePhotographs({ getPublished: async () => playwrightGalleryFixture, signDerivativeUrl: async () => "/archive-e2e-frame.svg" })
     : await getPublicArchivePhotographs();
 
-  return <HomeStudio photographs={photographs} projects={await getProjects()} />;
+  return <>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/cmu-serif-500.woff2" crossOrigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/cmu-serif-700.woff2" crossOrigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono-400.woff2" crossOrigin="anonymous" />
+    <HomeStudio photographs={photographs} projects={await getProjects()} />
+  </>;
 }
