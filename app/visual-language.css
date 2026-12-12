@@ -5,9 +5,8 @@
   --wl-paper-active: #eae7de;
   --wl-panel: #faf8f3;
   --wl-ink: #243743;
-  --wl-ink-display: #1c3140;
   --wl-body: #303a3d;
-  --wl-muted: #5a6260;
+  --wl-muted: #646b69;
   --wl-accent: #98664e;
   --wl-accent-text: #8e5c46;
   --wl-rule: #d8d5cc;
@@ -17,10 +16,6 @@
   --wl-reading: var(--font-lora), var(--font-noto-serif), Georgia, serif;
   --wl-chinese: var(--font-noto-serif), var(--font-lora), STSong, serif;
   --wl-ui: var(--font-inter), "PingFang SC", "Microsoft YaHei", sans-serif;
-  /* Micro labels never drop below 12px; Latin tracks wider than CJK. */
-  --wl-micro: 12px;
-  --wl-micro-tracking-latin: .12em;
-  --wl-micro-tracking-cjk: .06em;
   --wl-radius: 12px;
   --wl-control-radius: 6px;
   --wl-control-height: 44px;
@@ -30,13 +25,7 @@
   --wl-feedback: 180ms;
 }
 
-body.editorial-shell {
-  color: var(--wl-ink);
-  font-family: var(--wl-ui);
-  font-kerning: normal;
-  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
-  text-rendering: optimizeLegibility;
-}
+body.editorial-shell { color: var(--wl-ink); font-family: var(--wl-ui); }
 body.editorial-shell:has(.coastal-site) { background: var(--wl-paper); }
 /* The shrinking paper needs an ink-coloured stage during the home entrance. */
 body.editorial-shell:has(.coastal-edition) { background: var(--wl-ink); }
@@ -90,11 +79,8 @@ body.editorial-shell .coastal-site :is(.edition-dropcap,.edition-teaser-descript
 }
 body.editorial-shell .coastal-site .edition-teaser-description { font-size: 16px; line-height: 1.75; }
 body.editorial-shell .coastal-site :is(.coastal-kicker,.section-label,.edition-eyebrow,.edition-world-note,.edition-colophon,.edition-project-topline>span,.edition-life-heading>span,.coastal-books-intro>span,.coastal-about-page>header>p,.coastal-about-intro figcaption,.notes-directory small,.coastal-footer-bottom,.archive-item figcaption,.edition-teaser-title small,.edition-strip-index small) {
-  font-family: var(--wl-ui); font-size: var(--wl-micro); line-height: 1.6;
-  letter-spacing: var(--wl-micro-tracking-cjk); font-weight: 500;
-}
-body.editorial-shell .coastal-site :is(.coastal-kicker,.section-label,.edition-eyebrow,.edition-world-note,.edition-colophon,.edition-project-topline>span,.edition-life-heading>span,.coastal-books-intro>span,.coastal-about-page>header>p,.coastal-about-intro figcaption,.notes-directory small,.coastal-footer-bottom,.archive-item figcaption,.edition-strip-index small):lang(en) {
-  letter-spacing: var(--wl-micro-tracking-latin);
+  font-family: var(--wl-ui); font-size: 12px; line-height: 1.6;
+  letter-spacing: .04em; font-weight: 500;
 }
 body.editorial-shell .coastal-site :is(.section-label,.edition-eyebrow) { color: var(--wl-accent-text); }
 body.editorial-shell .coastal-site :is(.coastal-wordmark-note,.edition-world-note,.edition-colophon,.notes-directory small,.coastal-footer-bottom) { color: var(--wl-muted); }
