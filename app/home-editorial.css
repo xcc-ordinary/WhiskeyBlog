@@ -15,11 +15,6 @@ body.editorial-shell .coastal-site .coastal-edition.home-journal {
   }
   & .edition-masthead svg { display: block; width: 100%; height: auto; overflow: visible; }
   & .edition-masthead text { fill: currentColor; font: 900 250px var(--wl-display); letter-spacing: -8px; }
-  & .edition-folio {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding-block: 13px; border-bottom: 1px solid var(--wl-rule-strong);
-    font: 500 11px/1.5 var(--wl-ui); letter-spacing: .055em;
-  }
 }
 
 body.editorial-shell:has(.home-journal) .coastal-site #header .editorial-header-inner {
@@ -30,8 +25,6 @@ body.editorial-shell:has(.home-journal) .coastal-site #header .editorial-header-
 @media (max-width: 760px) {
   body.editorial-shell .coastal-site .coastal-edition.home-journal {
     & #home-title.edition-masthead { padding: 6px; }
-    & .edition-folio { font-size: 9px; padding-block: 11px; gap: 8px; }
-    & .edition-folio > span:nth-child(2) { display: none; }
   }
 }
 

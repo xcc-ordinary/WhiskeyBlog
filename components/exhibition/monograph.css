@@ -29,18 +29,12 @@
 }
 
 .doc-opening {
-  padding: var(--doc-s4) 0 var(--doc-s3);
+  padding: calc(var(--doc-s4) * .75) 0 calc(var(--doc-s3) * .75);
   border-bottom: var(--doc-rule-light-w) solid var(--doc-rule);
   text-align: center;
 }
 
 .doc-epigraph { color: var(--doc-ink); }
-
-.doc-covernote {
-  margin-top: var(--doc-s1);
-  font-size: var(--doc-t-meta);
-  color: var(--doc-muted);
-}
 
 /* One reading measure, one margin for notes. */
 .doc-row,
@@ -54,8 +48,7 @@
 .doc-row > .doc-main,
 .doc-sechead > h2 { grid-column: 1; grid-row: 1; }
 
-.doc-row > .doc-note,
-.doc-sechead > .doc-secnum { grid-column: 2; grid-row: 1; }
+.doc-row > .doc-note { grid-column: 2; grid-row: 1; }
 
 .doc-row + .doc-row { margin-top: var(--doc-s3); }
 .doc-sec--work .doc-row + .doc-row { margin-top: var(--doc-s4); }
@@ -77,6 +70,7 @@
 }
 
 .doc-secnum {
+  margin-right: var(--doc-s1);
   font-size: var(--doc-t-meta);
   color: var(--doc-muted);
 }
@@ -94,6 +88,7 @@
 .doc-tag,
 .doc-meta { font-family: var(--doc-mono); }
 .doc-tag { color: var(--doc-ink); }
+.doc-fig figcaption .doc-tag { margin-left: var(--doc-s1); }
 
 .doc-main p {
   text-align: justify;
@@ -182,6 +177,13 @@
   align-items: start;
 }
 
+.doc-figgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--doc-s3);
+  align-items: start;
+}
+
 .doc-bib {
   counter-reset: bib;
   margin-top: var(--doc-s3);
@@ -206,6 +208,34 @@
 
 .doc-bibkey { font-weight: 700; color: var(--doc-ink); }
 .doc-bib li p + p { margin-top: var(--doc-s1); }
+
+/* A directory, not a bibliography: no [n], the arrow carries the link. */
+.doc-directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--doc-s4);
+  row-gap: var(--doc-s3);
+  margin-top: var(--doc-s3);
+}
+
+.doc-directory li {
+  padding-top: var(--doc-s2);
+  border-top: var(--doc-rule-light-w) solid var(--doc-rule);
+}
+
+.doc-directory li p { margin-top: var(--doc-s1); }
+
+.monograph a.doc-dirkey {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--doc-s2);
+  color: var(--doc-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.monograph a.doc-dirkey span { color: var(--doc-muted); font-weight: 400; }
+.monograph a.doc-dirkey:hover { color: var(--doc-accent); }
 
 /* Modelled on LaTeX's example environment. */
 .doc-example { position: relative; }
@@ -277,8 +307,6 @@
     align-items: stretch;
   }
 
-  .doc-secnum { display: block; }
-
   .doc-note {
     margin-top: var(--doc-s2);
     padding-left: var(--doc-s2);
@@ -294,5 +322,7 @@
 }
 
 @media (max-width: 560px) {
-  .doc-figpair { grid-template-columns: minmax(0, 1fr); }
+  .doc-figpair,
+  .doc-figgrid,
+  .doc-directory { grid-template-columns: minmax(0, 1fr); }
 }

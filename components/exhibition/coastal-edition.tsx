@@ -25,8 +25,8 @@ function DocFigure({ work, zh }: { work: Work; zh: boolean }) {
   return <figure className="doc-main doc-fig">
     <Link className="doc-figmedia" href={work.href} aria-label={work.name}>{failed
       ? <span className="doc-figmissing" role="img" aria-label={`${work.alt} · ${zh ? "封面暂不可用" : "cover unavailable"}`}>{zh ? "封面暂不可用" : "COVER UNAVAILABLE"}</span>
-      : <Image src={work.image} alt={work.alt} fill sizes="(max-width: 900px) calc(100vw - 90px), 641px" style={{ objectFit: work.coverFit, objectPosition: work.coverPosition }} onError={() => setFailed(true)} />}</Link>
-    <figcaption><span className="doc-fignum" /><Link className="doc-figtitle" href={work.href}>{work.name}</Link></figcaption>
+      : <Image src={work.image} alt={work.alt} fill sizes="(max-width: 560px) calc(100vw - 90px), (max-width: 900px) calc((100vw - 117px) / 2), 308px" style={{ objectFit: work.coverFit, objectPosition: work.coverPosition }} onError={() => setFailed(true)} />}</Link>
+    <figcaption><span className="doc-fignum" /><Link className="doc-figtitle" href={work.href}>{work.name}</Link>{work.tag ? <span className="doc-tag">{work.tag}</span> : null}</figcaption>
     <p className="doc-figbody">{work.description}</p>
   </figure>;
 }
@@ -65,6 +65,7 @@ export function CoastalEdition({ projects, openRoom }: { projects: ProjectSummar
     aside: project.slug === "dreambook-realm" ? copy.dreambookAside : null,
     href: project.href,
   }));
+  const notes = works.filter(work => work.aside);
   const explore = [
     { title: zh ? "写下来的" : "ON PAPER", text: zh ? "读过的书，想过的问题，还有没想明白的部分。" : "Books I’ve read, questions I’ve sat with, and things I haven’t figured out.", href: "/blog" },
     { title: zh ? "动手做的" : "IN THE MAKING", text: zh ? "有了想做的东西，就试着把它做出来。" : "When an idea makes me want to build something, I give it a try.", href: "/projects" },
@@ -73,11 +74,9 @@ export function CoastalEdition({ projects, openRoom }: { projects: ProjectSummar
   ];
   return <div className="coastal-edition home-journal" lang={language} ref={root} data-intro={intro ? "playing" : "complete"}>
     <h1 className="edition-masthead" id="home-title" aria-label="Sisyphe"><svg viewBox="0 0 1200 220" aria-hidden="true" focusable="false"><text x="599" y="195" textAnchor="middle" textLength="1136" lengthAdjust="spacingAndGlyphs">SISYPHE</text></svg></h1>
-    <div className="edition-folio"><span>{zh ? "一本个人手记" : "A PERSONAL JOURNAL"}</span><span>{zh ? "阅读 / 做事 / 生活" : "READING / MAKING / LIVING"}</span><span>WHISKEY / SISYPHE</span></div>
     <div className="monograph">
       <header className="doc-opening">
         <p className="doc-epigraph">{zh ? copy.motto.join("") : copy.motto.join(" ")}</p>
-        <p className="doc-covernote">{copy.coverNote}</p>
       </header>
 
       <section className="doc-block" aria-labelledby="doc-about">
@@ -95,16 +94,16 @@ export function CoastalEdition({ projects, openRoom }: { projects: ProjectSummar
       </section>
 
       <section className="doc-sec doc-sec--work" aria-labelledby="doc-work">
-        <header className="doc-sechead"><span className="doc-secnum" /><h2 id="doc-work">{copy.workHeading}</h2></header>
-        {works.map(work => <div className="doc-row" key={work.id}>
-          <DocFigure work={work} zh={zh} />
-          {work.tag || work.aside ? <aside className="doc-note">{work.tag ? <p className="doc-tag">{work.tag}</p> : null}{work.aside ? <p>{work.aside}</p> : null}</aside> : null}
-        </div>)}
+        <header className="doc-sechead"><h2 id="doc-work"><span className="doc-secnum" />{copy.workHeading}</h2></header>
+        <div className="doc-row">
+          <div className="doc-main doc-figgrid">{works.map(work => <DocFigure work={work} zh={zh} key={work.id} />)}</div>
+          {notes.length ? <aside className="doc-note">{notes.map(work => <p key={work.id}>{work.aside}</p>)}</aside> : null}
+        </div>
         <div className="doc-row"><p className="doc-main doc-linkline"><Link href="/projects">{copy.projects}</Link></p></div>
       </section>
 
       <section className="doc-sec" aria-labelledby="doc-reading">
-        <header className="doc-sechead"><span className="doc-secnum" /><h2 id="doc-reading">{copy.readingLabel}</h2></header>
+        <header className="doc-sechead"><h2 id="doc-reading"><span className="doc-secnum" />{copy.readingLabel}</h2></header>
         <div className="doc-row">
           <div className="doc-main">
             <h3 className="doc-subhead">{copy.readingTitle}</h3>
@@ -114,7 +113,7 @@ export function CoastalEdition({ projects, openRoom }: { projects: ProjectSummar
       </section>
 
       <section className="doc-sec" aria-labelledby="doc-lumi">
-        <header className="doc-sechead"><span className="doc-secnum" /><h2 id="doc-lumi">LUMI</h2></header>
+        <header className="doc-sechead"><h2 id="doc-lumi"><span className="doc-secnum" />LUMI</h2></header>
         <div className="doc-example">
           <div className="doc-row"><p className="doc-main doc-exhead">{zh ? "交互样例 · 预设回复" : "Interactive example · Preset replies"}</p></div>
           <LumiReplyPreview zh={zh} groupLabel={zh ? "试用 Lumi 回复语气" : "Try Lumi reply tones"} />
@@ -123,7 +122,7 @@ export function CoastalEdition({ projects, openRoom }: { projects: ProjectSummar
       </section>
 
       <section className="doc-sec" aria-labelledby="doc-life">
-        <header className="doc-sechead"><span className="doc-secnum" /><h2 id="doc-life">{copy.lifeHeading[0]}</h2></header>
+        <header className="doc-sechead"><h2 id="doc-life"><span className="doc-secnum" />{copy.lifeHeading[0]}</h2></header>
         <div className="doc-row">
           <div className="doc-main">
             <h3 className="doc-subhead">{copy.lifeHeading[1]}</h3>
@@ -157,7 +156,7 @@ export function CoastalEdition({ projects, openRoom }: { projects: ProjectSummar
         <div className="doc-row">
           <div className="doc-main">
             <h2 className="doc-head" id="doc-explore">{zh ? "探索更多" : "Explore more"}</h2>
-            <ol className="doc-bib">{explore.map(item => <li key={item.href}><div><p className="doc-bibkey"><Link href={item.href}>{item.title}</Link></p><p>{item.text}</p></div></li>)}</ol>
+            <ul className="doc-directory">{explore.map(item => <li key={item.href}><Link className="doc-dirkey" href={item.href}>{item.title}<span aria-hidden="true">→</span></Link><p>{item.text}</p></li>)}</ul>
           </div>
         </div>
       </section>
